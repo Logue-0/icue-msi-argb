@@ -59,6 +59,10 @@ See `config.example.txt`. In short:
 
 `CueMsiPlugin.dll` loads `MysticLight_SDK_x64.dll` from its own folder. The proxy forwards the SDK calls to MSI's real DLL, but fakes the "Direct All Sync" style and the LED names the plugin expects. It then turns `MLAPI_SetLedColorsSync` into HID packets for the controller. The protocol (`MSI_800sLed` in MSI Center's LEDKeeper2) was read from MSI's own software.
 
+## Extra: lights off while the monitor is off
+
+`tools/display-off` builds `icue-display-off.exe`, a tiny background program (about 2 MB RAM, no polling). When Windows turns the display off it waits 3 s, takes exclusive lighting control of every iCUE device through the official iCUE SDK and sets all LEDs to black. When the display comes back it releases control and iCUE resumes its profile. It needs iCUE SDK enabled for each device (iCUE > Settings > SDK). Build: put the iCUE SDK 4 (github.com/CorsairOfficial/cue-sdk) in `tools/display-off/sdk`, compile `display_off.cpp` and keep `iCUESDK.x64_2019.dll` next to the exe. `install-display-off.ps1` registers it to start at logon.
+
 ## Disclaimer
 
 Not affiliated with Corsair or MSI. Use at your own risk.
